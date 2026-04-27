@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Extensions.Sql;
 using Microsoft.Extensions.Logging;
@@ -10,7 +9,7 @@ namespace WebsiteWatcher;
 public class Register(ILogger<Register> logger)
 {
     [Function(nameof(Register))]
-    [SqlOutput("dbo.Websites", "SqlConnectionString")]
+    [SqlOutput("[dbo].[Websites]", "SqlConnectionString")]
     public async Task<Website> Run([HttpTrigger(AuthorizationLevel.Anonymous, "post")] HttpRequest req)
     {
         logger.LogInformation("C# HTTP trigger function processed a request.");
